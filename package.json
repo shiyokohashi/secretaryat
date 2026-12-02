@@ -1,0 +1,51 @@
+{
+  "name": "secretaryat",
+  "version": "1.0.0",
+  "description": "A transparent desktop pasture where tasks become grazing horses",
+  "main": "main.js",
+  "scripts": {
+    "start": "ELECTRON_RUN_AS_NODE= electron .",
+    "dev": "ELECTRON_RUN_AS_NODE= electron .",
+    "dist": "ELECTRON_RUN_AS_NODE= electron-builder --mac --publish never"
+  },
+  "author": "",
+  "license": "MIT",
+  "build": {
+    "appId": "com.secretaryat.app",
+    "productName": "Secretaryat",
+    "icon": "build/icon.icns",
+    "mac": {
+      "category": "public.app-category.productivity",
+      "icon": "build/icon.icns",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": ["universal"]
+        }
+      ],
+      "identity": "-",
+      "hardenedRuntime": false
+    },
+    "dmg": {
+      "artifactName": "Secretaryat.dmg"
+    },
+    "files": [
+      "**/*",
+      "!build/icon.iconset/**",
+      "!.cursor/**",
+      "!.rivet/**",
+      "!.github/**",
+      "!README.md"
+    ],
+    "extraResources": [
+      {
+        "from": "build/icon.png",
+        "to": "icon.png"
+      }
+    ]
+  },
+  "devDependencies": {
+    "electron": "^37.2.6",
+    "electron-builder": "^26.0.12"
+  }
+}

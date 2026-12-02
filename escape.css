@@ -1,0 +1,33 @@
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  pointer-events: none;
+}
+
+.horse {
+  --face: 1;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 130px;
+  height: 95px;
+  overflow: hidden;
+  transform: translate3d(0, 0, 0);
+  transform-origin: center bottom;
+  filter: drop-shadow(0 10px 8px rgba(0, 0, 0, 0.2));
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  opacity: 1;
+}
+
+.horse-sprite {
+  display: block;
+  transform: scaleX(var(--face));
+  transform-origin: center bottom;
+  image-rendering: auto;
+  will-change: transform;
+}
